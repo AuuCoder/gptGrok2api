@@ -246,6 +246,17 @@ docker compose -f docker-compose.warp.yml ps
 docker logs -f chatgpt2api-warp
 ```
 
+### 外部动态住宅出口（高并发 / 防 403 可选）
+
+当默认 WARP 共享出口在高并发 Grok SSO / 注册 / API 探测下出现 `403` 或频控时，可直接把 `.env` 中的 `CHATGPT2API_PROXY_RUNTIME_PROXY_URL` 切换为支持按区域与粘性会话（Sticky Session）的外部动态住宅代理（例如 [Proxy302 住宅代理](https://proxy302.com/zh/enterprise/?ref=gptgrok2api)），无需改动业务代码：
+
+```dotenv
+CHATGPT2API_PROXY_RUNTIME_ENABLED=true
+CHATGPT2API_PROXY_RUNTIME_EGRESS_MODE=single_proxy
+# HTTP 网关端口 2222 / SOCKS5 网关端口 3333（session 参数可让单账号池保持 15 分钟粘性出口）
+CHATGPT2API_PROXY_RUNTIME_PROXY_URL=http://USER-zone-custom-country-us-session-gg1-sessTime-15:PASS@proxy.proxy302.com:2222
+```
+
 ## 服务器部署
 
 仓库提供服务器覆盖配置：
