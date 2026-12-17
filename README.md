@@ -4,7 +4,7 @@ GPTGrok2API 是一个自托管的 GPT 与 Grok 统一网关，将已接入的订
 
 ## 社区入口
 
-- Telegram：[加入 Telegram 群组](https://t.me/+olcHGKKXEwRmOTQx)
+- Telegram：[加入 Telegram 群组](https://t.me/govgogogo)
 - QQ 群：`934890216`
 
 <img src="docs/images/qq-group-934890216.png" alt="AI 智障 QQ 群 934890216 二维码" width="256">
